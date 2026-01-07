@@ -6,14 +6,14 @@
 
     <groupId>com.wenziyue</groupId>
     <artifactId>wenziyue-feign-starter</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <wenziyue.bom.version>1.0.9</wenziyue.bom.version>
         <wenziyue.auth.starter.version>1.0.9</wenziyue.auth.starter.version>
-        <wenziyue.framework.starter.version>1.0.6</wenziyue.framework.starter.version>
+        <wenziyue.framework.starter.version>1.0.8</wenziyue.framework.starter.version>
     </properties>
 
     <dependencyManagement>

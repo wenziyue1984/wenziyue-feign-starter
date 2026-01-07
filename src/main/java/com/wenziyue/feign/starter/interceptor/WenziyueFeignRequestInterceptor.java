@@ -16,8 +16,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.util.Optional;
 
 import static com.wenziyue.auth.core.constants.AuthConstants.TRACE_ID_HEADER;
-import static com.wenziyue.feign.starter.constants.FeignConstants.FEIGN_HEADER;
-import static com.wenziyue.feign.starter.constants.FeignConstants.FEIGN_HEADER_VALUE;
+import static com.wenziyue.framework.common.FeignConstants.FEIGN_HEADER;
 import static com.wenziyue.framework.trace.TraceIdConstants.TRACE_ID;
 
 /**
@@ -53,7 +52,7 @@ public class WenziyueFeignRequestInterceptor implements RequestInterceptor {
         }
 
         // 3) 打内部调用标记
-        template.header(FEIGN_HEADER, FEIGN_HEADER_VALUE);
+        template.header(FEIGN_HEADER, "active");
     }
 
 }
