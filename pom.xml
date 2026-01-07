@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.wenziyue</groupId>
+    <artifactId>wenziyue-feign-starter</artifactId>
+    <version>1.0.0</version>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <wenziyue.bom.version>1.0.9</wenziyue.bom.version>
+        <wenziyue.auth.starter.version>1.0.9</wenziyue.auth.starter.version>
+        <wenziyue.framework.starter.version>1.0.6</wenziyue.framework.starter.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.wenziyue</groupId>
+                <artifactId>wenziyue-bom</artifactId>
+                <version>${wenziyue.bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.wenziyue</groupId>
+                <artifactId>wenziyue-auth-starter</artifactId>
+                <version>${wenziyue.auth.starter.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.wenziyue</groupId>
+                <artifactId>wenziyue-framework-starter</artifactId>
+                <version>${wenziyue.framework.starter.version}</version>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.wenziyue</groupId>
+            <artifactId>wenziyue-auth-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.wenziyue</groupId>
+            <artifactId>wenziyue-framework-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+    </dependencies>
+
+
+    <distributionManagement>
+        <repository>
+            <id>github-feign-starter</id>
+            <name>github-feign-starter</name>
+            <url>https://maven.pkg.github.com/wenziyue1984/wenziyue-feign-starter</url>
+        </repository>
+    </distributionManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                </configuration>
+            </plugin>
+            <!-- 生成 sources.jar 并附到你的 artifact 上 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.2.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- 生成并附带 Javadoc jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals><goal>jar</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
